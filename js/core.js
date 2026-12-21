@@ -32,7 +32,7 @@ function countdown(after) {
   setTimeout(() => { o.remove(); beep(990, .25, 'triangle'); buzz([60, 40, 60]); after && after(); }, 3 * 620);
 }
 const COLOR_NAMES = {y: 'Jaune', r: 'Rouge', b: 'Bleu', w: 'Blanc'};
-const PATH_NAMES = {potes: 'Entre potes', date: 'Date'};
+const PATH_NAMES = {potes: 'Entre potes', date: 'Partie'};
 
 /* ---------- identité ---------- */
 let tabId = null; try { tabId = sessionStorage.getItem('rc_id'); if (!tabId) { tabId = rid(10); sessionStorage.setItem('rc_id', tabId); } } catch (e) { tabId = rid(10); }
@@ -53,9 +53,11 @@ const Lib = {
     if (!x || !Array.isArray(x.cats) || !Array.isArray(x.cards)) { x = clone(window.RC_DEFAULT); x.upd = 0; }
     if (!Array.isArray(x.preps)) x.preps = [];
     this.d = x;
+    this.migre();
   },
+  migre() { let ch = false; for (const c of this.d.cats) if (c.id === 'date' && c.name === 'Date') { c.name = 'Partie'; ch = true; } for (const p of this.d.preps) if (/^Date n°/.test(p.name)) { p.name = p.name.replace(/^Date/, 'Partie'); ch = true; } if (ch) this.save(); },
   save() { this.d.upd = Date.now(); store.set('rc_lib', this.d); Sync.later(); },
-  replace(data, upd) { if (!data || !Array.isArray(data.cats) || !Array.isArray(data.cards)) return false; if (!Array.isArray(data.preps)) data.preps = []; data.upd = upd || data.upd || Date.now(); this.d = data; store.set('rc_lib', this.d); return true; },
+  replace(data, upd) { if (!data || !Array.isArray(data.cats) || !Array.isArray(data.cards)) return false; if (!Array.isArray(data.preps)) data.preps = []; data.upd = upd || data.upd || Date.now(); this.d = data; store.set('rc_lib', this.d); this.migre(); return true; },
   cat(id) { return this.d.cats.find(c => c.id === id) || null; },
   cards(catId) { return this.d.cards.filter(c => (c.cat || '') === (catId || '')); },
   card(id) { return this.d.cards.find(c => c.id === id) || null; },
@@ -237,7 +239,7 @@ V.home = () => {
     <button class="path date" data-a="pathDate">
       <div class="shape" style="width:120px;height:58px;background:var(--y);top:10px;right:-24px;transform:rotate(18deg)"></div>
       <div class="shape" style="width:56px;height:56px;border-radius:50%;background:var(--r);top:22px;left:14px"></div>
-      <b>EN<br><i>date</i></b><span>À deux : face à face ou chacun son téléphone.</span></button>
+      <b>LA<br><i>partie</i></b><span>À deux : face à face ou chacun son téléphone.</span></button>
   </div>
   ${canResume ? `<button class="btn b" data-a="resume">Reprendre ma partie ${h.S.code}</button>` : ''}
   ${canLocal ? `<button class="btn b" data-a="localResume">Reprendre le face-à-face</button>` : ''}
@@ -255,11 +257,11 @@ V.home = () => {
 act.pathDate = () => { readName(true); go('date'); };
 act.clearRoom = () => { history.replaceState(null, '', location.pathname); go('home'); };
 
-/* ---------- parcours Date ---------- */
+/* ---------- parcours « Partie » (à deux) ---------- */
 V.date = () => {
   const preps = Lib.d.preps.filter(p => p.path === 'date');
   return `<button class="back" data-a="home">← Accueil</button>
-  <h2 class="t">EN <i>date</i></h2>
+  <h2 class="t">LA <i>partie</i></h2>
   <p class="sub">Chaque carte : tu choisis pour toi, <b>et</b> tu devines ce que l'autre a choisi. +1 point par bonne devinette.</p>
   <label class="f" for="name">Ton prénom</label><input id="name" placeholder="Ton prénom" maxlength="16" value="${esc(me.name)}" autocomplete="off">
   <button class="btn big b" data-a="localSetup" data-v="mirror">📱 Face à face, un seul téléphone<small>L'écran se coupe en deux, chacun son côté.</small></button>

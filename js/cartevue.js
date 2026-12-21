@@ -42,5 +42,5 @@ function dateReveal(q, P, A, opts) {
   };
   const same = (A[p1.id] || {}).s && (A[p1.id] || {}).s === (A[p2.id] || {}).s;
   return `<div class="duel ${opts.anim ? 'st' : ''}" style="${opts.anim ? `animation-delay:${opts.delay || 0}s` : ''}">${box(p1, p2)}${box(p2, p1)}</div>
-    <div class="msg ${opts.anim ? 'st' : ''}" style="${opts.anim ? `animation-delay:${(opts.delay || 0) + .5}s` : ''}">${same ? 'Même choix ! <i>Ça matche</i> 💘' : 'Pas le même choix… <i>ça se discute</i> 😏'}</div>`;
+    <div class="msg ${opts.anim ? 'st' : ''}" style="${opts.anim ? `animation-delay:${(opts.delay || 0) + .5}s` : ''}">${same ? 'Même choix ! <i>Pareil</i> 🤝' : 'Pas le même choix… <i>ça se discute</i> 😄'}</div>`;
 }

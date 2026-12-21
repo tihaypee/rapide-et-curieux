@@ -272,7 +272,7 @@ function vWait() {
   return `<div class="big-wait">Connexion à la partie…</div><div class="spin"></div>
   ${late ? `<p class="small">Toujours rien ? Vérifie le code, et que le téléphone qui a créé la partie a bien l'appli ouverte.</p>` : ''}`;
 }
-const modeName = s => s.mode === 'date' ? '💘 Mode DATE' : s.mode === 'deviner' ? '🎯 Mode DEVINE' : '🗳️ Mode RÉPONDS';
+const modeName = s => s.mode === 'date' ? '👥 PARTIE À DEUX' : s.mode === 'deviner' ? '🎯 Mode DEVINE' : '🗳️ Mode RÉPONDS';
 function vLobby(s) {
   const on = s.players.filter(p => p.on).length;
   const plist = `<div class="plist">${s.players.map(p => chip(s, p, (role === 'host' && p.id !== me.id) ? `<button class="x" data-a="kick" data-v="${p.id}">×</button>` : (p.host ? ' 👑' : ''))).join('')}</div>`;
@@ -375,7 +375,7 @@ function vEnd(s) {
   let pr = '';
   if (isDate(s) && e.pairs[0]) {
     const p = e.pairs[0];
-    pr = `<div class="box b center st" style="animation-delay:.5s"><div class="step">Complicité</div><div class="code" style="color:var(--k);letter-spacing:0">${p.pct} %</div><p><b>${p.pct >= 70 ? 'Âmes sœurs ? 💘' : p.pct >= 45 ? 'Un beau duo 😉' : 'Les opposés s\'attirent… 🔥'}</b></p></div>` + recapDate(s, e);
+    pr = `<div class="box b center st" style="animation-delay:.5s"><div class="step">Complicité</div><div class="code" style="color:var(--k);letter-spacing:0">${p.pct} %</div><p><b>${p.pct >= 70 ? 'Sur la même longueur d\'onde 🤝' : p.pct >= 45 ? 'Un beau duo 😉' : 'Bien différents… 😄'}</b></p></div>` + recapDate(s, e);
   } else if (e.pairs.length) {
     pr = `<h3>Les duos les plus compatibles</h3><div class="box">${e.pairs.slice(0, 5).map((p, i) => `<div class="pair st" style="animation-delay:${.4 + i * .2}s"><div style="display:flex;justify-content:space-between"><span>${esc(p.a)} &amp; ${esc(p.b)}</span><span>${p.pct} %</span></div><div class="bar"><i style="width:${p.pct}%"></i></div></div>`).join('')}</div>
     ${e.pairs.length > 2 ? `<p class="msg">Les plus opposés : ${esc(e.pairs[e.pairs.length - 1].a)} &amp; ${esc(e.pairs[e.pairs.length - 1].b)} <i>(${e.pairs[e.pairs.length - 1].pct} %)</i></p>` : ''}`;
@@ -399,7 +399,7 @@ function onlineView() {
   const s = cur();
   if (!s) return vWait();
   if (role === 'player' && s.kicked && s.kicked.includes(me.id)) return `<div class="big-wait">Tu as été retiré de la partie.</div>`;
-  if (role === 'player' && s.full && s.full.includes(me.id) && !s.players.find(p => p.id === me.id)) return `<div class="big-wait">Cette partie Date est déjà complète (2 joueurs).</div>`;
+  if (role === 'player' && s.full && s.full.includes(me.id) && !s.players.find(p => p.id === me.id)) return `<div class="big-wait">Cette partie est déjà complète (2 joueurs).</div>`;
   return ({lobby: vLobby, question: vQuestion, reveal: vReveal, end: vEnd})[s.phase](s);
 }
 afterHooks.push(() => {

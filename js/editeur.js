@@ -127,7 +127,7 @@ V.catEdit = p => {
   const d = catDraft;
   return `<button class="back" data-a="go" data-v="${c ? 'cat:' + c.id : 'lib'}">← Retour</button>
   <h2 class="t">${c ? 'MODIFIER' : 'NOUVELLE'} <i>catégorie</i></h2>
-  <label class="f" for="cname">Nom</label><input id="cname" value="${esc(d.name)}" placeholder="Ex : Date — on se découvre" maxlength="40" data-live-draft="1">
+  <label class="f" for="cname">Nom</label><input id="cname" value="${esc(d.name)}" placeholder="Ex : On se découvre" maxlength="40" data-live-draft="1">
   <label class="f">Couleur des cartes</label>
   <div class="colors">${['y', 'r', 'b', 'w'].map(x => `<button class="sw-${x} ${d.color === x ? 'on' : ''}" data-a="cdColor" data-v="${x}" title="${COLOR_NAMES[x]}"></button>`).join('')}</div>
   <label class="f">Type de cartes</label>
@@ -203,14 +203,14 @@ function prepRow(p) {
 }
 V.preps = () => `<button class="back" data-a="home">← Accueil</button>
   <h2 class="t">PRÉPARER <i>une partie</i></h2>
-  <p class="sub">Choisis tes cartes à l'avance, dans l'ordre que tu veux. Pour un date, tu peux aussi répondre avant : le jour J, seule l'autre personne joue, et à la fin vos réponses s'affichent côte à côte.</p>
-  <div class="links"><button class="btn b" data-a="newPrep" data-v="date">+ Pour un date</button><button class="btn y" data-a="newPrep" data-v="potes">+ Entre potes</button></div>
+  <p class="sub">Choisis tes cartes à l'avance, dans l'ordre que tu veux. Pour une partie à deux, tu peux aussi répondre avant : le jour J, seule l'autre personne joue, et à la fin vos réponses s'affichent côte à côte.</p>
+  <div class="links"><button class="btn b" data-a="newPrep" data-v="date">+ Partie à deux</button><button class="btn y" data-a="newPrep" data-v="potes">+ Entre potes</button></div>
   ${Lib.d.preps.length ? Lib.d.preps.slice().reverse().map(prepRow).join('') : `<div class="empty">Aucune partie préparée pour l'instant.</div>`}
   ${sheetHTML()}`;
 Object.assign(act, {
   newPrep(v) {
     const n = Lib.d.preps.filter(p => p.path === v).length + 1;
-    const p = {id: 'p' + rid(7), name: (v === 'date' ? 'Date n°' : 'Soirée n°') + n, path: v, cards: [], ans: {}, created: Date.now()};
+    const p = {id: 'p' + rid(7), name: (v === 'date' ? 'Partie n°' : 'Soirée n°') + n, path: v, cards: [], ans: {}, created: Date.now()};
     Lib.d.preps.push(p); Lib.save(); go('prep', {id: p.id, f: v === 'date' ? 'date' : 'classiques'});
   },
   launchPrep(v) { openSheet({t: 'launch', id: v}); },

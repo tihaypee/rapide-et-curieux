@@ -143,7 +143,7 @@ function vSolo() {
     const tot = L.hist.length, same = L.hist.filter(h => h.a.s && h.a.s === h.b.s).length, pct = tot ? Math.round(100 * same / tot) : 0;
     return `${logo(true)}<h2 class="t center">FIN DE LA <i>partie</i> !</h2>
       <div class="box y center"><div class="step">${esc(o.name)} a deviné</div><div class="code" style="color:var(--k);letter-spacing:0">${o.score} / ${tot}</div><p>de tes réponses</p></div>
-      <div class="box b center"><div class="step">Complicité</div><div class="code" style="color:var(--k);letter-spacing:0">${pct} %</div><p><b>${pct >= 70 ? 'Âmes sœurs ? 💘' : pct >= 45 ? 'Un beau duo 😉' : 'Les opposés s\'attirent… 🔥'}</b></p></div>
+      <div class="box b center"><div class="step">Complicité</div><div class="code" style="color:var(--k);letter-spacing:0">${pct} %</div><p><b>${pct >= 70 ? 'Sur la même longueur d\'onde 🤝' : pct >= 45 ? 'Un beau duo 😉' : 'Bien différents… 😄'}</b></p></div>
       <h3>Toutes vos réponses</h3>${L.hist.map(h => `<div class="box" style="padding:10px 12px"><div style="font-weight:800;margin-bottom:6px">${esc(qTitle(h.q))}</div>
         <div class="duel" style="margin:0"><div><div class="who">${esc(me0.name)}</div><div class="pick ${faCls(h.q, h.a.s)}" style="min-height:44px">${esc(optTxt(h.q, h.a.s))}</div></div>
         <div><div class="who">${esc(o.name)}</div><div class="pick ${faCls(h.q, h.b.s)}" style="min-height:44px">${esc(optTxt(h.q, h.b.s))}</div></div></div></div>`).join('')}
