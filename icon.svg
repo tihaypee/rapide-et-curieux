@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f3eee2"/>
+  <circle cx="400" cy="110" r="120" fill="#ff4122"/>
+  <rect x="-40" y="250" width="230" height="320" fill="#1d4fd8" transform="rotate(-12 75 410)"/>
+  <polygon points="330,512 512,512 512,330" fill="#ffd02b"/>
+  <rect x="96" y="120" width="320" height="272" fill="#ffffff" stroke="#111" stroke-width="16"/>
+  <rect x="96" y="256" width="320" height="136" fill="#ffd02b" stroke="#111" stroke-width="16"/>
+  <text x="256" y="226" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104" text-anchor="middle" fill="#111">R&amp;C</text>
+  <text x="256" y="356" font-family="Georgia, serif" font-style="italic" font-size="96" text-anchor="middle" fill="#111">ou ?</text>
+</svg>
