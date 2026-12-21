@@ -1,6 +1,6 @@
 /* Service worker : l'appli s'ouvre même sans réseau (mode face à face).
    Réseau d'abord, copie en cache sinon. */
-const CACHE = 'rc-v1';
+const CACHE = 'rc-v2';
 const FILES = ['./', './index.html', './style.css', './config.js', './cartes.js', './js/core.js', './js/cartevue.js', './js/enligne.js', './js/local.js', './js/editeur.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));

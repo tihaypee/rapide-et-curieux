@@ -94,7 +94,7 @@ Il y a deux modes :
 - **🎯 Devine** : à chaque carte, un joueur répond en secret et les autres devinent son choix. +1 point par bonne réponse.
 - **🗳️ Réponds** : tout le monde répond, puis on voit qui a choisi quoi. À la fin, l'appli affiche les duos les plus compatibles.
 
-### En date
+### La partie (à deux)
 À chaque carte, chacun choisit **pour lui**, puis **devine ce que l'autre a choisi**. +1 point par bonne devinette. À la fin, l'appli affiche le **% de complicité** (même choix) et toutes vos réponses côte à côte.
 
 Il y a trois façons de jouer :
@@ -104,16 +104,16 @@ Il y a trois façons de jouer :
 
 ### Préparer une partie
 Accueil, puis **📝 Préparer une partie** :
-1. **+ Pour un date** (ou **Entre potes**).
+1. **+ Partie à deux** (ou **Entre potes**).
 2. Choisis les cartes une par une, ou **+10 au hasard**. Tu peux aussi écrire une carte directement depuis cet écran.
 3. Dans l'onglet **Ma sélection**, range l'ordre avec ▲ ▼, ou mélange-le.
-4. Pour un date : **🤫 Répondre à l'avance**, puis réponds à chaque carte en secret.
+4. Pour une partie à deux : **🤫 Répondre à l'avance**, puis réponds à chaque carte en secret.
 5. **Jouer ▶** : choisis face à face, chacun son téléphone, ou seul(e) l'autre joue.
 
 Dans une partie en ligne, tu peux aussi choisir une partie préparée dans le salon d'attente (menu « Partie préparée »).
 
 ### Mes cartes
-- Chaque catégorie a une couleur, un type (« A ou B » ou « Possible ? OUI/NON ») et les parcours où elle apparaît (Entre potes et/ou Date).
+- Chaque catégorie a une couleur, un type (« A ou B » ou « Possible ? OUI/NON ») et les parcours où elle apparaît (Entre potes et/ou Partie).
 - **+ Nouvelle catégorie** : crée la tienne.
 - **📥 À classer** : un endroit pour écrire des cartes « génériques ». Elles ne sortent dans aucune partie tant que tu ne les as pas rangées. Le bouton **⇄** déplace une carte d'une catégorie à l'autre.
 - **⚙️ Synchro & sauvegarde** : synchro en ligne, export et import d'un fichier de sauvegarde, et retour aux cartes de base.

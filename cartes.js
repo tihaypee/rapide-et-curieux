@@ -426,7 +426,7 @@ window.RC_DEFAULT = (function () {
     {id: 'classiques', name: 'Classiques', color: 'y', kind: 'choix', paths: ['potes', 'date']},
     {id: 'wtf', name: 'What the F*ck', color: 'r', kind: 'choix', paths: ['potes', 'date']},
     {id: 'possible', name: 'Possible ou pas ?', color: 'w', kind: 'possible', paths: ['potes', 'date']},
-    {id: 'date', name: 'Date', color: 'b', kind: 'choix', paths: ['date']}
+    {id: 'date', name: 'Partie', color: 'b', kind: 'choix', paths: ['date']}
   ];
   const raw = {classiques: RC_RAW_CLASSIQUES, wtf: RC_RAW_WTF, possible: RC_RAW_POSSIBLE, date: RC_RAW_DATE};
   const cards = [];
